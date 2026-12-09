@@ -74,3 +74,86 @@
   .fund-card .btn-join { white-space:normal; }
   .budget th, .budget td { padding:12px 6px; font-size:.8rem; }
 }
+
+/* Contribution split: ₹10k+ → Whitefield Rising Trust form; below ₹10k → Brookefields RWT */
+.donate-split { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:22px; }
+.donate-option { display:flex; flex-direction:column; gap:6px; padding:18px; border-radius:var(--radius-md); background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); }
+.donate-primary { border-color:#fbbf24; background:rgba(251,191,36,.10); }
+.donate-amount { font-size:1.2rem; font-weight:900; color:#fff; }
+.donate-to { font-size:.9rem; color:#cbd2dc; flex:1; }
+.donate-btn { margin-top:8px; display:inline-block; text-align:center; padding:12px 16px; border-radius:999px; font-weight:800; text-decoration:none; background:#fbbf24; color:#1a1e26; }
+.donate-btn:hover { background:#f59e0b; }
+.donate-btn-alt { background:var(--btn-join-bg); color:var(--btn-join-text); }
+.donate-btn-alt:hover { background:var(--btn-join-hover); }
+.donate-video { margin:16px 0 0; text-align:center; }
+.donate-video a { color:#fbbf24; font-weight:700; }
+@media (max-width:640px) { .donate-split { grid-template-columns:minmax(0,1fr); } }
+#contribute { scroll-margin-top: 140px; }
+@media (max-width:640px) { .fund-need { text-align:left !important; } }
+.donate-qr { display:flex; gap:14px; align-items:center; margin-top:6px; }
+.donate-qr img { width:130px; height:auto; border-radius:8px; background:#fff; padding:4px; flex-shrink:0; }
+.donate-qr-info { display:flex; flex-direction:column; gap:6px; min-width:0; }
+.donate-qr-label { font-size:.85rem; color:#cbd2dc; }
+.donate-upi { font-size:.85rem; color:#fff; background:rgba(255,255,255,.08); padding:4px 8px; border-radius:6px; word-break:break-all; user-select:all; }
+.donate-upi-link { display:none; margin-top:2px; }
+@media (hover:none) and (pointer:coarse) { .donate-upi-link { display:inline-block; } }
+@media (max-width:640px) {
+  #contribute { scroll-margin-top: 160px; }
+  .donate-qr { flex-direction:column; align-items:flex-start; }
+  .donate-qr img { width:160px; }
+  .donate-upi { word-break:normal; }
+}
+
+/* Joint-initiative strip (hero) */
+.partner-strip { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin-top:18px; }
+.partner-label { font-size:.8rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--text-muted); }
+.partner-chip { display:inline-block; padding:6px 14px; border-radius:999px; background:var(--bg-surface); border:1px solid var(--border-light); font-weight:700; color:var(--text-main); text-decoration:none; font-size:.92rem; }
+.partner-chip:hover { border-color:var(--accent); color:var(--accent-text); }
+.partner-x { color:var(--text-muted); font-weight:800; }
+
+/* Trust row inside the fund card */
+.trust-row { display:flex; gap:18px; align-items:center; justify-content:space-between; flex-wrap:wrap; margin-top:18px; padding:16px 18px; border-radius:var(--radius-md); background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12); }
+.trust-text { display:flex; flex-direction:column; gap:4px; flex:1 1 360px; min-width:0; }
+.trust-kicker { font-size:.75rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#fbbf24; }
+.trust-body { font-size:.92rem; color:#d6dbe3; line-height:1.5; }
+.trust-links { display:flex; flex-direction:column; align-items:flex-start; gap:8px; }
+.ig-btn { display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:999px; font-weight:800; color:#fff; text-decoration:none; background:linear-gradient(45deg,#f58529,#dd2a7b 50%,#8134af); }
+.ig-btn:hover { filter:brightness(1.08); }
+.x-link { font-size:.85rem; color:#cbd2dc; text-decoration:none; }
+.x-link:hover { color:#fff; text-decoration:underline; }
+
+/* Single contribution box */
+.donate-one { margin-top:22px; padding:20px; border-radius:var(--radius-md); border:1px solid #fbbf24; background:rgba(251,191,36,.08); }
+.donate-one-head { display:flex; flex-direction:column; gap:6px; }
+.donate-one-body { display:flex; flex-wrap:wrap; gap:18px 28px; align-items:center; justify-content:space-between; margin-top:14px; }
+.donate-form-step { display:flex; flex-direction:column; gap:8px; flex:0 1 300px; }
+@media (max-width:640px) { .donate-form-step { flex:1 1 100%; } }
+.x-btn { display:inline-flex; align-items:center; gap:8px; padding:10px 18px; border-radius:999px; font-weight:800; color:#fff; text-decoration:none; background:#000; border:1px solid rgba(255,255,255,.35); }
+.x-btn:hover { background:#1a1a1a; border-color:#fff; }
+.donate-video { display:flex; flex-wrap:wrap; justify-content:center; gap:6px 12px; }
+.donate-sep { color:#6b7280; }
+
+/* QR enlarge */
+.qr-zoom { appearance:none; border:0; padding:0; background:none; cursor:zoom-in; display:flex; flex-direction:column; align-items:center; gap:4px; flex-shrink:0; }
+.qr-zoom:focus-visible { outline:3px solid #fbbf24; outline-offset:3px; border-radius:8px; }
+.qr-zoom-hint { font-size:.72rem; color:#a4abb8; }
+.qr-dialog { border:0; border-radius:16px; padding:20px 20px 14px; max-width:min(92vw,440px); text-align:center; }
+.qr-dialog::backdrop { background:rgba(0,0,0,.75); }
+.qr-dialog img { width:100%; height:auto; display:block; }
+.qr-dialog-close { position:absolute; top:6px; right:10px; border:0; background:none; font-size:1.8rem; line-height:1; cursor:pointer; color:#333; }
+.qr-dialog-upi { margin:10px 0 0; font-size:.9rem; color:#333; }
+.qr-dialog-upi code { user-select:all; }
+.qr-dialog[open] { position:fixed; inset:0; margin:auto; height:fit-content; padding-top:40px; }
+.qr-dialog-close { top:4px; right:8px; }
+
+/* Stewardship panel (hero) */
+.steward { margin-top:24px; padding:20px 22px; background:var(--bg-surface); border:1px solid var(--border-light); border-left:4px solid var(--accent); border-radius:var(--radius-md); max-width:860px; }
+.steward-title { font-size:1.05rem; font-weight:800; margin:0 0 8px; color:var(--text-main); }
+.steward p { margin:0 0 10px; color:var(--text-body); line-height:1.6; }
+.steward-links { display:flex; flex-wrap:wrap; gap:8px 12px; margin:4px 0 12px; }
+.steward-link { display:inline-flex; align-items:center; gap:6px; padding:7px 14px; border-radius:999px; border:1px solid var(--border-light); background:var(--bg-subtle); color:var(--text-main); font-weight:700; font-size:.9rem; text-decoration:none; }
+.steward-link:hover { border-color:var(--accent); color:var(--accent-text); }
+.steward-x { background:#000; color:#fff; border-color:#000; }
+.steward-x:hover { background:#222; color:#fff; }
+.steward-funds { margin-bottom:0 !important; padding-top:10px; border-top:1px dashed var(--border-light); }
+.steward-funds a { color:var(--accent-text); font-weight:700; white-space:nowrap; }

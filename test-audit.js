@@ -36,7 +36,11 @@ async function runAudit() {
       assert.equal(await page.locator('.phase-tab[tabindex="0"]').count(), 1);
     };
     await visiblePhase(2);
-    assert.equal(await page.locator('.fund-progress-wrap').isHidden(), true);
+    assert.equal(await page.locator('.fund-progress-wrap').isVisible(), true);
+    assert.equal(await page.locator('.fund-raised-label').textContent(), '₹13,00,000 raised');
+    assert.equal(await page.locator('.fund-target-amount').textContent(), '₹17.7 L');
+    const progress = await page.locator('.fund-progress-fill').evaluate(node => parseFloat(node.style.width));
+    assert.ok(Math.abs(progress - 1300000 / 3070000 * 100) < 0.001);
     await page.locator('.map-card img').scrollIntoViewIfNeeded();
     await page.locator('.map-card img').evaluate(node => node.decode());
     await page.evaluate(() => scrollTo(0, 0));
@@ -55,6 +59,22 @@ async function runAudit() {
     await visiblePhase(2);
     await page.locator('.phase-link[data-goto-phase="3"]').click();
     await visiblePhase(3);
+    await page.locator('.steward-funds a').click();
+    await visiblePhase(2);
+    await page.locator('.qr-zoom').click();
+    assert.equal(await page.locator('#qr-dialog').evaluate(node => node.open), true);
+    await page.locator('#qr-dialog img').evaluate(node => node.decode());
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('#qr-dialog').evaluate(node => node.open), false);
+    assert.equal(await page.locator('.qr-zoom').evaluate(node => node === document.activeElement), true);
+    await page.locator('.qr-zoom').click();
+    await page.locator('.qr-dialog-close').click();
+    assert.equal(await page.locator('#qr-dialog').evaluate(node => node.open), false);
+    await page.locator('#contribute').screenshot({ path: path.join(output, 'contribute-desktop.png') });
+    const upi = new URL(await page.locator('.donate-upi-link').getAttribute('href'));
+    assert.equal(upi.searchParams.get('pa'), 'brookefieldslayoutrwa@iob');
+    assert.equal(upi.searchParams.get('cu'), 'INR');
+    assert.equal(await page.locator('.donate-upi').textContent(), upi.searchParams.get('pa'));
     for (const phase of [1, 2, 3, 4]) {
       await page.locator(`#tab-${phase}`).click();
       for (const image of await page.locator(`#phase-${phase} img`).all()) {
@@ -84,9 +104,9 @@ async function runAudit() {
     assert.equal(await page.locator('.faq details').first().getAttribute('open'), '');
 
     // Exercise confirmed, zero, invalid and over-target donations before initialization.
-    for (const [raised, goal, width] of [['0', '3070000', '0%'], ['1535000', '3070000', '50%'], ['4000000', '3070000', '100%'], ['oops', '3070000', null], ['-1', '3070000', null], ['10', '0', null]]) {
+    for (const [raised, goal, width] of [['', '3070000', null], ['0', '3070000', '0%'], ['1535000', '3070000', '50%'], ['4000000', '3070000', '100%'], ['oops', '3070000', null], ['-1', '3070000', null], ['10', '0', null]]) {
       await page.route('**/2km-loop.html', async route => {
-        const html = fs.readFileSync(path.join(__dirname, '2km-loop.html'), 'utf8').replace('data-goal="3070000" data-raised=""', `data-goal="${goal}" data-raised="${raised}"`);
+        const html = fs.readFileSync(path.join(__dirname, '2km-loop.html'), 'utf8').replace(/data-goal="[^"]*" data-raised="[^"]*"/, `data-goal="${goal}" data-raised="${raised}"`);
         await route.fulfill({ contentType: 'text/html', body: html });
       });
       await page.goto(url);
@@ -95,7 +115,7 @@ async function runAudit() {
       await page.unroute('**/2km-loop.html');
     }
     await page.goto(url);
-    const links = await page.locator('a[href], link[rel="stylesheet"], script[src], img, video[poster], source').evaluateAll(nodes => nodes.flatMap(node => ['href', 'src', 'poster'].map(key => node.getAttribute(key)).filter(value => value && !/^(https?:|data:)/.test(value))));
+    const links = await page.locator('a[href], link[rel="stylesheet"], script[src], img, video[poster], source').evaluateAll(nodes => nodes.flatMap(node => ['href', 'src', 'poster'].map(key => node.getAttribute(key)).filter(value => value && !/^[a-z][a-z\d+.-]*:/i.test(value))));
     for (const link of new Set(links)) {
       const target = new URL(link, url);
       assert.equal((await page.request.get(target.href)).status(), 200, link);
@@ -117,8 +137,27 @@ async function runAudit() {
         assert.equal(await page.locator('.mobile-drawer').evaluate(node => node.classList.contains('open')), false);
       }
     }
+    const touchContext = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const touchPage = await touchContext.newPage();
+    touchPage.on('pageerror', error => errors.push(error.message));
+    await touchPage.goto(url);
+    assert.equal(await touchPage.locator('.donate-upi-link').isVisible(), true);
+    await touchPage.locator('.qr-zoom').tap();
+    assert.equal(await touchPage.locator('#qr-dialog').evaluate(node => node.open), true);
+    await touchPage.locator('#qr-dialog img').evaluate(node => node.decode());
+    await touchPage.screenshot({ path: path.join(output, 'qr-mobile.png') });
+    await touchPage.locator('.qr-dialog-close').tap();
+    await touchPage.locator('.mobile-toggle').tap();
+    await touchPage.locator('.mobile-drawer .lang-btn').tap();
+    await touchPage.locator('.mobile-drawer-close').tap();
+    await touchPage.waitForFunction(() => getComputedStyle(document.querySelector('.mobile-drawer')).opacity === '0');
+    assert.equal(await touchPage.locator('.fund-raised-label').textContent(), '₹13,00,000 ಸಂಗ್ರಹವಾಗಿದೆ');
+    assert.equal(await touchPage.locator('.donate-upi-link').isVisible(), true);
+    assert.equal(await touchPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    await touchPage.locator('#contribute').screenshot({ path: path.join(output, 'contribute-mobile-kannada.png'), style: '.site-header, .phase-tabs-wrap { visibility: hidden; }' });
+    await touchContext.close();
     assert.deepEqual(errors, []);
-    console.log(`PASS: page smoke checks, phase navigation/keyboard, comparisons/images, language, FAQ, fundraising, local links, mobile drawer and responsive widths. Screenshots: ${output}`);
+    console.log(`PASS: page smoke checks, phase navigation/keyboard, comparisons/images, language, FAQ, fundraising, QR dialog, UPI link, local links, mobile drawer and responsive widths. Screenshots: ${output}`);
   } finally {
     if (browser) await browser.close();
     server.kill();

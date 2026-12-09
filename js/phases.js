@@ -40,6 +40,10 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   selectPhase(tablist.dataset.default);
 
+  document.querySelectorAll('a[href="#contribute"]').forEach(link => {
+    link.addEventListener('click', () => selectPhase('2'));
+  });
+
   document.querySelectorAll('.fund-card[data-goal]').forEach(card => {
     const raised = Number(card.dataset.raised);
     const goal = Number(card.dataset.goal);
