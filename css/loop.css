@@ -157,3 +157,14 @@
 .steward-x:hover { background:#222; color:#fff; }
 .steward-funds { margin-bottom:0 !important; padding-top:10px; border-top:1px dashed var(--border-light); }
 .steward-funds a { color:var(--accent-text); font-weight:700; white-space:nowrap; }
+
+.donate-ref { font-size:.9rem; color:#fde68a; margin-top:4px; }
+.donate-ref strong { color:#fbbf24; }
+.donate-csr { margin:16px 0 0; padding-top:12px; border-top:1px dashed rgba(255,255,255,.18); font-size:.9rem; color:#cbd2dc; }
+.donate-csr strong { color:#fff; }
+.donate-csr a { color:#fbbf24; font-weight:700; word-break:normal; white-space:nowrap; }
+@media (max-width:640px) { .donate-csr a { white-space:normal; overflow-wrap:anywhere; } }
+/* Explainer video button */
+.video-btn { display:inline-flex; align-items:center; gap:10px; padding:12px 26px; border-radius:999px; background:#fbbf24; color:#1a1e26 !important; font-weight:800; font-size:1.05rem; text-decoration:none; box-shadow:0 6px 18px rgba(251,191,36,.25); transition:background .15s, transform .15s; }
+.video-btn:hover { background:#f59e0b; transform:translateY(-1px); }
+.video-btn:focus-visible { outline:3px solid #fff; outline-offset:3px; }
